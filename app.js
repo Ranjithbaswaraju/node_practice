@@ -1,58 +1,31 @@
-// const express=require('express')
+// const express=require("express")
+// const port=3100
 // const app=express()
-// const port=3000
-// const {MongoClient}=require('mongodb')
-// const client=new MongoClient("mongodb://localhost:27017/")
+// app.use(express.json())
 
-// const createDB=async(req,res)=>{
-//     try{
-//         await client.connect()
-//         let db=client.db("practice_mongo")
-//         let collection=db.collection("user_data")
-       
-//         await collection.insertOne({name:"raniith",age:25})
-//     }
-//     catch(err){
-//         console.log(err)
-//     }
-// }
-
-// createDB()
-// app.listen(port,()=>{
-//     console.log(`Server running at ${port}`)
+// app.use((req,res,next)=>{
+//     console.log(req.url,req.method)
+//     next()
 // })
 
-const express=require('express')
+// app.listen(port,()=>{
+//     console.log(`Server Running at ${port}`)
+// })
+
+const express=require("express")
 const app=express()
-const port=3000
-const {MongoClient}=require("mongodb")
-const client=new MongoClient("mongodb://localhost:27017/")
-let db;
-let collection;
-app.use(express.json())
+const port=3100
+const fs=require("fs")
 
-
-const connectDB=async(req,res)=>{
- try{
-    await client.connect()
-    db=client.db("ranjith_practice");
-    collection=db.collection("user_data")
- }
- catch(err){
-    console.log(err)
- }
-}
-
-app.post("/postData",async(req,res)=>{
-    try{
-        await collection.insertOne(req.body)
-        res.send("data added")
-    }catch(err){
-        res.json('not add')
+app.use((req,res,next)=>{
+    const data={
+        url:req.url,
+        method:req.method
     }
+    fs.appendFileSync("./logging",JSON.stringify(data))
+    next()
 })
-connectDB( )
 
 app.listen(port,()=>{
-    console.log(`server running at ${port}`)
+    console.log(`Server Running at ${port}`)
 })
