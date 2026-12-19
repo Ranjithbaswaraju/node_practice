@@ -1,58 +1,20 @@
-// const express=require('express')
-// const app=express()
-// const port=3000
-// const {MongoClient}=require('mongodb')
-// const client=new MongoClient("mongodb://localhost:27017/")
-
-// const createDB=async(req,res)=>{
-//     try{
-//         await client.connect()
-//         let db=client.db("practice_mongo")
-//         let collection=db.collection("user_data")
-       
-//         await collection.insertOne({name:"raniith",age:25})
-//     }
-//     catch(err){
-//         console.log(err)
-//     }
-// }
-
-// createDB()
-// app.listen(port,()=>{
-//     console.log(`Server running at ${port}`)
-// })
-
-const express=require('express')
-const app=express()
-const port=3000
-const {MongoClient}=require("mongodb")
-const client=new MongoClient("mongodb://localhost:27017/")
-let db;
-let collection;
-app.use(express.json())
+// const http=require("http")
+// const port=3100
+// const server=http.createServer((req,res)=>{
+//     res.write("I am Server")
+//     res.end()
+// }).listen(port,()=>console.log("Server running "))
 
 
-const connectDB=async(req,res)=>{
- try{
-    await client.connect()
-    db=client.db("ranjith_practice");
-    collection=db.collection("user_data")
- }
- catch(err){
-    console.log(err)
- }
-}
-
-app.post("/postData",async(req,res)=>{
-    try{
-        await collection.insertOne(req.body)
-        res.send("data added")
-    }catch(err){
-        res.json('not add')
-    }
+const http=require("http")
+const axios=require("axios")
+const { response } = require("express")
+const port=3100
+const server=http.createServer((req,res)=>{
+    axios.get("https://fakestoreapi.com/products")
+    .then((response)=>{
+        res.write(JSON.stringify(response.data))
+        res.end()
+    })
 })
-connectDB( )
-
-app.listen(port,()=>{
-    console.log(`server running at ${port}`)
-})
+server.listen(port,()=>console.log("Server running"))
